@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HP（ホームページ）制作 ｜ N.DESIGN</title>
+  <meta name="description" content="N.DESIGNのホームページ制作のご案内です。載せる内容の整理からデザイン、STUDIO・WordPressでの公開まで担当し、納品後はお客様ご自身で更新できる形でお渡しします。" />
+  <link rel="canonical" href="https://ndesign-official.com/service-hp.html" />
+  <meta property="og:title" content="HP（ホームページ）制作 ｜ N.DESIGN" />
+  <meta property="og:description" content="N.DESIGNのホームページ制作のご案内です。載せる内容の整理からデザイン、STUDIO・WordPressでの公開まで担当し、納品後はお客様ご自身で更新できる形でお渡しします。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ndesign-official.com/service-hp.html" />
+  <meta property="og:image" content="https://ndesign-official.com/images/hero.jpg" />
+  <meta property="og:site_name" content="N.DESIGN" />
+  <meta property="og:locale" content="ja_JP" />
+
+  <link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png" />
+  <link rel="icon" href="favicon-96.png" sizes="96x96" type="image/png" />
+  <link rel="icon" href="favicon-192.png" sizes="192x192" type="image/png" />
+  <link rel="icon" href="favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Noto Sans JP', 'Inter', sans-serif; color: #001638; font-size: 1rem; line-height: 1.8; }
+
+    /* ===== NAV ===== */
+    #navbar { transition: background 0.3s, box-shadow 0.3s; }
+    #navbar.scrolled { background: #fff !important; box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
+    #navbar.scrolled .nav-link { color: #001638 !important; }
+    #navbar.scrolled .ham-bar { background: #001638 !important; }
+    .wide-wrap { max-width: min(1600px, 94vw); }
+    #navbar .nav-link { color: #001638; }
+    .nav-link { position: relative; padding-bottom: 2px; font-weight: 700; transition: color 0.3s; }
+    .nav-link:hover,
+    #navbar .nav-link:hover,
+    #navbar.scrolled .nav-link:hover { color: #81D8D0 !important; }
+    .nav-link::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px; background: #81D8D0; transition: width 0.3s; }
+    #mobile-menu { display: none; }
+    #mobile-menu.open { display: block; }
+
+    /* ===== SECTION HEADING ===== */
+    .sec-en { font-size: 0.85rem; letter-spacing: 0.15em; color: #F5C842; text-transform: uppercase; font-family: 'Inter', sans-serif; font-weight: 600; }
+    .sec-ja { font-size: clamp(1.6rem, 3vw, 2rem); font-weight: 700; color: #001638; line-height: 1.3; }
+    /* ===== セクション見出し(左揃え+背景英字) ===== */
+    .sec-head-wrap { text-align: left; }
+    .sec-ja.sec-head {
+      display: inline-block;
+      position: relative;
+      text-align: left;
+      z-index: 1;
+    }
+    .sec-head-en {
+      position: absolute;
+      top: 50%;
+      left: 72%;
+      transform: translateY(-52%);
+      z-index: -1;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: clamp(3.4rem, 8vw, 7.5rem);
+      letter-spacing: 0.04em;
+      line-height: 1;
+      color: #ffffff;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    @media (min-width: 768px) {
+      .sec-ja.sec-head { font-size: clamp(2rem, 3.4vw, 3rem); }
+    }
+    @media (max-width: 767px) {
+      .sec-head-en {
+        left: 0;
+        transform: translateY(-52%);
+        font-size: clamp(2.4rem, 13vw, 3.4rem);
+      }
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn-primary {
+      display: inline-block;
+      font-family: 'Noto Sans JP', 'Inter', sans-serif;
+      background: #e5025a;
+      color: #ffffff;
+      font-weight: 700;
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      transition: background 0.25s, transform 0.2s, box-shadow 0.2s;
+      font-size: 1rem;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+    }
+    .btn-primary:hover { background: #b8014a; transform: scale(1.03); box-shadow: 0 5px 12px rgba(0, 0, 0, 0.3); }
+    /* CTAボタンの矢印（グローバルメニュー内のボタンは除外） */
+    .btn-primary::after,
+    .price-cta::after { content: ""; display: inline-block; width: 0.42em; height: 0.42em; border-top: 0.14em solid currentColor; border-right: 0.14em solid currentColor; transform: rotate(45deg); margin-left: 0.5em; position: relative; top: -0.02em; box-sizing: border-box; }
+    #navbar .btn-primary::after { content: none; margin-left: 0; }
+    /* ===== CTAボタン ホバーアニメーション（グローバルメニュー内は対象外） =====
+       From Uiverse.io by gharsh11032000 - https://uiverse.io/gharsh11032000/foolish-sloth-90
+       MIT License, Copyright (c) gharsh11032000 (Harsh Gupta) */
+    .cta {
+      position: relative; overflow: hidden; isolation: isolate; will-change: transform; /* 角丸の切り抜きを安定させる */
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: color 0.3s cubic-bezier(0.23, 1, 0.320, 1), scale 0.3s cubic-bezier(0.23, 1, 0.320, 1), box-shadow 0.3s cubic-bezier(0.23, 1, 0.320, 1);
+    }
+    .cta::before {
+      content: ""; position: absolute; left: 50%; top: 50%;
+      width: 50px; height: 50px; margin: -25px 0 0 -25px;
+      border-radius: inherit; scale: 0; z-index: -1;
+      transition: scale 0.6s cubic-bezier(0.23, 1, 0.320, 1);
+    }
+    .cta:hover::before { scale: var(--cta-scale, 7); }
+    .btn-primary.cta::after, .line-btn.cta::after { content: none; }
+    /* ピンク */
+    .btn-primary.cta { border: 2px solid #e5025a; }
+    .btn-primary.cta::before { background: #fff; }
+    .btn-primary.cta:hover { background: #e5025a; color: #e5025a; transform: none; box-shadow: 0 0 20px rgba(229, 2, 90, 0.4); }
+    /* LINE */
+    .line-btn.cta { color: #06c755; background: #fff; border: 2px solid #06c755; border-radius: 50px; padding: 1rem 1.5rem; }
+    .line-btn.cta::before { background: #06c755; }
+    .line-btn.cta:hover { color: #fff; transform: none; background: #fff; box-shadow: 0 0 20px rgba(6, 199, 85, 0.45); }
+    /* 右側の丸矢印 */
+    .cta-arrow {
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+      width: 24px; height: 24px; border-radius: 50%; margin-left: 4px;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .cta-arrow svg { width: 14px; height: 14px; display: block; }
+    .btn-primary .cta-arrow { background: #fff; color: #e5025a; }
+    .btn-primary.cta:hover .cta-arrow { background: #e5025a; color: #fff; }
+    .line-btn .cta-arrow { background: #06c755; color: #fff; }
+    .line-btn.cta:hover .cta-arrow { background: #fff; color: #06c755; }
+    /* メールアイコン（文字色と一緒に変わるようマスクで表示） */
+    .cta-mail {
+      display: inline-block; flex-shrink: 0; width: 26px; height: 18px; background-color: currentColor;
+      -webkit-mask: url("images/メール.webp") center / contain no-repeat;
+              mask: url("images/メール.webp") center / contain no-repeat;
+    }
+    /* タブレット幅(768〜1023px): メニューが収まらないため、スマホと同じハンバーガーメニューにする */
+    @media (min-width: 768px) and (max-width: 1023px) {
+      #navbar ul.md\:flex { display: none !important; }
+      #hamburger { display: flex !important; }
+      #mobile-menu.open { display: block !important; }
+    }
+
+    /* ===== サービスページ共通（sv- で始まるクラス） ===== */
+    .sv-hero { padding-top: clamp(3.5rem, 8vw, 6rem); padding-bottom: clamp(2.5rem, 6vw, 4rem); }
+    .sv-hero-en { font-family: 'Inter', sans-serif; font-weight: 800; font-size: clamp(2.4rem, 8vw, 5.5rem); line-height: 1; letter-spacing: 0.02em; color: #fff; }
+    .sv-hero-catch { font-weight: 700; color: #001638; font-size: clamp(1.5rem, 3.4vw, 2.4rem); line-height: 1.5; margin-top: 1.2rem; }
+    .sv-hero-lead { color: #333; font-size: 0.98rem; line-height: 2.1; margin-top: 1.4rem; max-width: 46rem; }
+    .sv-block { background: #fff; padding: clamp(1.5rem, 4vw, 3.5rem); max-width: 1100px; margin: 0 auto 2.5rem; }
+    .sv-head { margin-bottom: 2rem; }
+    .sv-head-en { font-family: 'Inter', sans-serif; font-weight: 700; letter-spacing: 0.12em; color: #e5025a; font-size: 0.85rem; text-transform: uppercase; }
+    .sv-head-ja { font-weight: 700; color: #001638; font-size: clamp(1.4rem, 2.4vw, 1.9rem); margin-top: 0.25rem; line-height: 1.5; }
+    .sv-text { color: #555; font-size: 0.95rem; line-height: 2; }
+    .sv-check { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.8rem; }
+    @media (min-width: 768px) { .sv-check { grid-template-columns: 1fr 1fr; } }
+    .sv-check li { position: relative; padding: 1rem 1.2rem 1rem 3rem; background: #f3f1ee; font-weight: 700; font-size: 0.95rem; line-height: 1.8; }
+    .sv-check li::before { content: '✓'; position: absolute; left: 1.1rem; top: 1.25rem; width: 1.3em; height: 1.3em; line-height: 1.3em; text-align: center; font-size: 0.8em; color: #fff; background: #001638; }
+    .sv-points { display: grid; gap: 1rem; }
+    @media (min-width: 900px) { .sv-points { grid-template-columns: repeat(2, 1fr); } }
+    .sv-point { background: #f3f1ee; padding: 1.8rem 1.6rem; }
+    .sv-point-num { font-family: 'Inter', sans-serif; font-weight: 800; font-size: 2rem; color: #e5025a; line-height: 1; }
+    .sv-point-title { font-weight: 700; font-size: 1.1rem; line-height: 1.6; margin-top: 0.8rem; }
+    .sv-point-text { color: #555; font-size: 0.9rem; line-height: 2; margin-top: 0.6rem; }
+    .sv-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.2rem 2rem; }
+    @media (min-width: 768px) { .sv-list { grid-template-columns: 1fr 1fr; } }
+    .sv-list li { position: relative; padding-left: 1.2em; font-size: 0.95rem; line-height: 2.1; }
+    .sv-list li::before { content: '●'; position: absolute; left: 0; top: 0.2em; font-size: 0.55em; color: #e5025a; }
+    .sv-works { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+    .sv-work img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; display: block; background: #dfecf7; }
+    .sv-work p { font-size: 0.85rem; font-weight: 700; line-height: 1.7; margin-top: 0.6rem; }
+    .sv-banners { display: grid; gap: 0.8rem; grid-template-columns: repeat(2, 1fr); }
+    @media (min-width: 768px) { .sv-banners { grid-template-columns: repeat(4, 1fr); } }
+    .sv-banners img { width: 100%; height: auto; display: block; }
+    .sv-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .sv-table { width: 100%; min-width: 640px; border-collapse: separate; border-spacing: 3px; font-size: 0.9rem; }
+    .sv-table th, .sv-table td { padding: 0.9rem; text-align: center; vertical-align: middle; line-height: 1.7; }
+    .sv-table thead th { background: #001638; color: #fff; font-weight: 700; font-size: 0.85rem; }
+    .sv-table tbody th { background: #f3f1ee; font-weight: 700; text-align: left; }
+    .sv-table tbody th small { display: block; font-weight: 400; font-size: 0.75rem; color: #555; }
+    .sv-table td { background: #eaf6fb; }
+    .sv-table .sv-price { font-family: 'Inter', 'Noto Sans JP', sans-serif; font-weight: 700; font-size: 1.15rem; white-space: nowrap; }
+    .sv-table-narrow { min-width: 0; }
+    .sv-notes { list-style: none; padding: 0; margin: 1.2rem 0 0; font-size: 0.8rem; color: #555; line-height: 1.9; }
+    .sv-link { display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 700; color: #001638; border-bottom: 2px solid #e5025a; padding-bottom: 0.2rem; transition: color 0.3s; }
+    .sv-link:hover { color: #e5025a; }
+    .sv-faq { margin: 0; }
+    .sv-faq dt { position: relative; font-weight: 700; padding-left: 2rem; line-height: 1.8; }
+    .sv-faq dd { position: relative; margin: 0.5rem 0 0; padding-left: 2rem; color: #555; font-size: 0.92rem; line-height: 2; }
+    .sv-faq dd + dt { margin-top: 1.6rem; padding-top: 1.6rem; border-top: 1px solid rgba(0, 22, 56, 0.15); }
+    .sv-faq dt::before, .sv-faq dd::before { position: absolute; left: 0; font-family: 'Inter', sans-serif; font-weight: 800; }
+    .sv-faq dt::before { content: 'Q'; color: #e5025a; }
+    .sv-faq dd::before { content: 'A'; color: #001638; }
+    .sv-dd-top + dt { }
+    .sv-cta { text-align: center; max-width: 1100px; margin: 3.5rem auto 0; }
+    .sv-cta-text { font-size: 0.98rem; line-height: 2.1; color: #333; }
+    .sv-cta-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 1.8rem; }
+    .sv-cta-btns .cta { width: 290px; max-width: 100%; font-size: 0.95rem; white-space: nowrap; }
+    .sv-center { text-align: center; margin-top: 2rem; }
+
+  </style>
+  <link rel="stylesheet" href="css/tailwind.css?v=1" /><!-- Tailwind（書き出し済み）。ページ内の<style>より後に読み込む（CDNと同じ順） -->
+<link rel="stylesheet" href="css/sec-head-anim.css?v=2">
+</head>
+
+<body style="background: #dfecf7;">
+
+<!-- ===================================
+     NAVIGATION
+=================================== -->
+<nav id="navbar" class="fixed top-0 left-0 w-full z-50 bg-white shadow-sm">
+  <div class="wide-wrap mx-auto px-5 sm:px-8 flex items-center justify-between h-16">
+    <a href="index.html" class="nav-logo" style="display:inline-flex; align-items:center; gap:10px;">
+      <img src="images/logo-mark.webp" alt="" style="height:36px; width:auto; object-fit:contain;" />
+      <img src="images/logo-text.webp" alt="N .DESIGN" style="height:22px; width:auto; object-fit:contain;" />
+    </a>
+
+    <!-- Desktop -->
+    <ul class="hidden md:flex items-center gap-7 text-sm font-medium">
+      <li><a href="index.html#top"       class="nav-link text-[#001638] hover:text-tiffany transition">TOP</a></li>
+      <li><a href="index.html#concept"   class="nav-link text-[#001638] hover:text-tiffany transition">CONCEPT</a></li>
+      <li><a href="index.html#strength"  class="nav-link text-[#001638] hover:text-tiffany transition">POLICY</a></li>
+      <li><a href="index.html#service"   class="nav-link text-[#001638] hover:text-tiffany transition">SERVICE</a></li>
+      <li><a href="price.html"           class="nav-link text-[#001638] hover:text-tiffany transition">PRICE</a></li>
+      <li><a href="index.html#portfolio" class="nav-link text-[#001638] hover:text-tiffany transition">WORKS</a></li>
+      <li><a href="index.html#about"     class="nav-link text-[#001638] hover:text-tiffany transition">PROFILE</a></li>
+      <li><a href="faq.html"             class="nav-link text-[#001638] hover:text-tiffany transition">Q&amp;A</a></li>
+      <li><a href="index.html#contact"   class="btn-primary cta text-sm py-2 px-5" style="gap:6px;"><span class="cta-mail" aria-hidden="true" style="width:22px; height:15px;"></span>無料で相談する</a></li>
+    </ul>
+
+    <!-- Hamburger -->
+    <button id="hamburger" class="md:hidden p-2 flex flex-col gap-1.5" aria-label="メニュー">
+      <span class="ham-bar w-6 h-0.5 bg-[#001638] block transition-all"></span>
+      <span class="ham-bar w-6 h-0.5 bg-[#001638] block transition-all"></span>
+      <span class="ham-bar w-6 h-0.5 bg-[#001638] block transition-all"></span>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="md:hidden bg-white border-t border-tiffany-border shadow-lg">
+    <ul class="flex flex-col text-sm font-medium text-[#001638] px-5 py-4 gap-3">
+      <li><a href="index.html#top"       onclick="closeMobileMenu()" class="block py-1 hover:text-tiffany">TOP</a></li>
+      <li><a href="index.html#concept"   onclick="closeMobileMenu()" class="block py-1 hover:text-tiffany">CONCEPT</a></li>
+      <li><a href="index.html#strength"  onclick="closeMobileMenu()" class="block py-1 hover:text-tiffany">POLICY</a></li>
+      <li><a href="index.html#service"   onclick="closeMobileMenu()" class="block py-1 hover:text-tiffany">SERVICE</a></li>
+      <li><a href="price.html"           onclick="closeMobileMenu()" class="block py-1 hover:text-tiffany">PRICE</a></li>
+      <li><a href="index.html#portfolio" onclick="closeMobileMenu()" class="block py-1 hover:text-tiffany">WORKS</a></li>
+      <li><a href="index.html#about"     onclick="closeMobileMenu()" class="block py-1 hover:text-tiffany">PROFILE</a></li>
+      <li><a href="faq.html"             onclick="closeMobileMenu()" class="block py-1 hover:text-tiffany">Q&amp;A</a></li>
+      <li><a href="index.html#contact"   onclick="closeMobileMenu()" class="block py-1 hover:text-tiffany">CONTACT</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ===================================
+     ファーストビュー
+=================================== -->
+<div class="pt-16">
+  <div class="sv-hero max-w-6xl mx-auto px-5 sm:px-8" data-aos="fade-up">
+    <p class="sv-hero-en">HOMEPAGE</p>
+    <h1 class="sv-hero-catch">作って終わりにしない、育てていけるホームページを。</h1>
+    <p class="sv-hero-lead">ホームページは、初めて知った人が「どんな会社で、何をお願いできるのか」を確かめに来る場所です。N.DESIGNでは、見た目だけでなくサイトの目的から考え、載せる内容の整理からデザイン、公開までを担当します。</p>
+  </div>
+</div>
+
+<div class="max-w-6xl mx-auto px-5 sm:px-8 pb-24">
+
+  <!-- こんな方に -->
+  <section class="sv-block" data-aos="fade-up">
+    <div class="sv-head"><h2 class="sv-head-ja">こんな方に</h2></div>
+    <ul class="sv-check">
+        <li>ホームページを作りたいが、日々の業務に追われて手が回らない</li>
+        <li>何ページ必要で、何を載せればいいのかわからない</li>
+        <li>制作会社の見積もりを見て、制作費や毎月の費用の高さに迷っている</li>
+        <li>いまのホームページを、自分たちで更新できるようにしたい</li>
+      </ul>
+  </section>
+
+  <!-- 特長 -->
+  <section class="sv-block" data-aos="fade-up">
+    <div class="sv-head"><h2 class="sv-head-ja">N.DESIGNのホームページ制作　4つの強み</h2></div>
+    <div class="sv-points">
+        <div class="sv-point">
+          <p class="sv-point-num">01</p>
+          <h3 class="sv-point-title">イメージはぼんやりでも大丈夫。一緒に形にします</h3>
+          <p class="sv-point-text">「こんな感じにしたい」がはっきりしていなくても構いません。参考サイトや好きな色、言葉の好みを一緒に整理しながら、具体的なデザインに落とし込みます。</p>
+        </div>
+        <div class="sv-point">
+          <p class="sv-point-num">02</p>
+          <h3 class="sv-point-title">返信はスピーディー。進み具合はいつでも見えます</h3>
+          <p class="sv-point-text">ご連絡には早くお返事します。制作の途中経過もこまめに共有するので、方向のズレにも早い段階で気づけます。</p>
+        </div>
+        <div class="sv-point">
+          <p class="sv-point-num">03</p>
+          <h3 class="sv-point-title">修正は何度でも。公開後3ヶ月は無料で保証します</h3>
+          <p class="sv-point-text">制作中の修正回数に上限はありません。遠慮せず、納得いくまでお伝えください。<br>公開後3ヶ月間は、表示の不具合の修正、更新方法のご質問、ご自身で更新して表示が崩れたときの復旧に、無料で対応します。</p>
+        </div>
+        <div class="sv-point">
+          <p class="sv-point-num">04</p>
+          <h3 class="sv-point-title">費用は最初に総額で。公開後の管理費もいただきません</h3>
+          <p class="sv-point-text">お見積もりは総額でお出しし、追加費用が発生する場合は事前に必ずお伝えします。完成したサイトの権利はすべてお客様にお渡しし、文章や画像はご自身で更新できます。月額の管理費はいただきません。必要なのはサーバーとドメインの費用だけです（STUDIOの場合は月額利用料を含みます）。</p>
+        </div>
+    </div>
+  </section>
+
+  <!-- 対応範囲 -->
+  <section class="sv-block" data-aos="fade-up">
+    <div class="sv-head"><p class="sv-head-en">Scope</p><h2 class="sv-head-ja">対応範囲<span style="font-size:0.6em; display:inline-block;">（制作料金に含まれるもの）</span></h2></div>
+    <ul class="sv-list">
+        <li>ディレクション（ヒアリング、競合サイトの調査・分析、構成のご提案）</li>
+        <li>デザイン制作</li>
+        <li>デザインに合わせた有料素材</li>
+        <li>ライティングの簡易サポート</li>
+        <li>実装（STUDIO または WordPress）</li>
+        <li>スマートフォン対応</li>
+        <li>納品時の操作サポート（ご希望の方）</li>
+      </ul>
+  </section>
+
+  <!-- 制作事例 -->
+  <section class="sv-block" data-aos="fade-up">
+    <div class="sv-head"><p class="sv-head-en">Works</p><h2 class="sv-head-ja">制作事例</h2></div>
+      <p class="sv-text" style="margin:-1rem 0 1.5rem;">これまでに制作したホームページの一部です。</p>
+    <div class="sv-works">
+      <div class="sv-work"><img src="images/hp01.webp" alt="CCC木村事務所様　コーポレートサイト" loading="lazy" /><p>CCC木村事務所様　コーポレートサイト</p></div>
+    </div>
+    <div class="sv-center"><a href="index.html#portfolio" class="btn-primary cta">制作事例をもっと見る<span class="cta-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+  </section>
+
+  <!-- 料金と期間 -->
+  <section class="sv-block" data-aos="fade-up">
+    <div class="sv-head"><p class="sv-head-en">Price</p><h2 class="sv-head-ja">料金と期間</h2></div>
+      <p class="sv-text" style="margin:-1rem 0 1.5rem;">料金は目安です。ご予算に応じたご提案もできます。</p>
+    <div class="sv-table-wrap">
+      <table class="sv-table">
+        <thead><tr><th>プラン</th><th>内容</th><th>STUDIO</th><th>WordPress</th><th>制作期間の目安</th></tr></thead>
+        <tbody>
+          <tr><th>ベーシックプラン<small>個人事業主・小規模事業向け</small></th><td>トップページ、下層2ページまで</td><td class="sv-price">128,000円〜</td><td class="sv-price">198,000円〜</td><td>STUDIO 約1ヶ月〜1ヶ月半<br>WordPress 約1ヶ月半〜2ヶ月</td></tr>
+          <tr><th>スタンダードプラン<small>成長中の事業者・法人向け</small></th><td>トップページ、下層5ページまで</td><td class="sv-price">298,000円〜</td><td class="sv-price">348,000円〜</td><td>STUDIO 約2ヶ月〜2ヶ月半<br>WordPress 約2〜3ヶ月</td></tr>
+          <tr><th>プレミアムプラン<small>事業を本格的に広げたい方向け</small></th><td>トップページ、下層8ページまで</td><td class="sv-price">498,000円〜</td><td class="sv-price">648,000円〜</td><td>STUDIO 約2ヶ月〜2ヶ月半<br>WordPress 約2〜3ヶ月</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="sv-notes">
+        <li>※ どのプランにも、お問い合わせページ、プライバシーポリシーページ、SEOの基本設定、Googleマップ設定（実店舗の場合）が含まれます。</li>
+        <li>※ サーバーとドメインの費用はお客様のご負担です（STUDIOの場合は月額利用料を含みます）。</li>
+        <li>※ 表示料金はすべて税込みです。</li>
+      </ul>
+    <div class="sv-center"><a href="price.html" class="sv-link">料金の詳細を見る<span class="cta-arrow" style="background:#e5025a;color:#fff" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+  </section>
+
+  <!-- よくある質問 -->
+  <section class="sv-block" data-aos="fade-up">
+    <div class="sv-head"><p class="sv-head-en">Q&amp;A</p><h2 class="sv-head-ja">よくある質問</h2></div>
+    <dl class="sv-faq">
+        <dt>STUDIOとWordPressは、どちらを選べばいいですか。</dt>
+        <dd>更新のしやすさを重視するならSTUDIO、あとから機能を広げたいならWordPressが向いています。ご希望を伺ったうえでご提案します。</dd>
+        <dt>パソコンが得意ではありませんが、自分で更新できますか。</dt>
+        <dd>文章や写真の差し替え、お知らせの追加を、管理画面から行えるように制作します。ご希望の方には、納品時に操作方法をご説明します。</dd>
+        <dt>公開後にかかる費用はありますか。</dt>
+        <dd>サーバーとドメインの費用はお客様のご負担です。STUDIOの場合は、STUDIOの月額利用料がかかります。</dd>
+    </dl>
+  </section>
+
+  <!-- お問い合わせへの導線 -->
+  <div class="sv-cta" data-aos="fade-up">
+    <p class="sv-cta-text">「なんとなく必要だと思っている」という段階からご相談いただけます。<br class="hidden sm:block">いま困っていることを、そのままお聞かせください。</p>
+    <div class="sv-cta-btns">
+      <a href="index.html#contact" class="btn-primary cta"><span class="cta-mail" aria-hidden="true"></span>無料で相談する<span class="cta-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="https://lin.ee/WxoibvU" target="_blank" rel="noopener noreferrer" class="font-bold line-btn cta">無料でLINEから相談する<span class="cta-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===================================
+     FOOTER
+=================================== -->
+<footer class="bg-[#001638] text-white">
+  <div class="h-1" style="background:#fff;"></div>
+  <div class="max-w-5xl mx-auto px-5 py-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <p class="text-lg font-bold text-gray-400">N.DESIGN</p>
+    <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-6">
+      <a href="privacy.html" class="text-gray-400 text-xs hover:text-tiffany transition">プライバシーポリシー</a>
+      <p class="text-gray-400 text-xs">© 2026 N.DESIGN All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  AOS.init({ duration: 700, once: true, offset: 50 });
+
+  const navbar = document.getElementById('navbar');
+  function updateNav() {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  }
+  window.addEventListener('scroll', updateNav);
+  updateNav();
+
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('mobile-menu').classList.toggle('open');
+  });
+  function closeMobileMenu() {
+    document.getElementById('mobile-menu').classList.remove('open');
+  }
+</script>
+
+<script src="js/sec-head-anim.js?v=1"></script>
+</body>
+</html>

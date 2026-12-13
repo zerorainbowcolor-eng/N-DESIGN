@@ -988,6 +988,73 @@
   </style>
   <link rel="stylesheet" href="css/tailwind.css?v=1" /><!-- Tailwind（書き出し済み）。ページ内の<style>より後に読み込む（CDNと同じ順） -->
 <link rel="stylesheet" href="css/sec-head-anim.css?v=2">
+  <style>
+    /* =========================================================
+       SERVICE（#service）専用：svc- で始まるクラスだけを使う
+       ========================================================= */
+    #service .svc-desk { display: none; }
+    #service .svc-num { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.1em; }
+    #service .svc-en { display: block; font-family: 'Inter', sans-serif; font-weight: 800; line-height: 1.15; letter-spacing: 0.02em; }
+    #service .svc-ja { display: block; font-weight: 700; font-size: 0.85rem; }
+    #service .svc-desc { display: block; font-size: 0.85rem; line-height: 1.9; }
+    #service .svc-more { display: inline-flex; align-items: center; gap: 0.6rem; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.14em; }
+    #service .svc-arrow { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #e5025a; color: #fff; flex-shrink: 0; transition: transform 0.3s cubic-bezier(0.23, 1, 0.320, 1); }
+    #service .svc-arrow svg { width: 15px; height: 15px; }
+    #service .svc-card:focus, #service .svc-row:focus { outline: none; }
+    #service .svc-card:focus-visible, #service .svc-row:focus-visible { outline: 2px solid #e5025a; outline-offset: 4px; }
+
+    /* ---------- スマホ・タブレット：写真＋一覧 ---------- */
+    #service .svc-sp { display: grid; gap: 2rem; }
+    #service .svc-photo { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #001638; box-shadow: 0 20px 40px -24px rgba(0, 22, 56, 0.45); }
+    #service .svc-photo-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: inset(0 0 0 100%); transition: clip-path 0.8s cubic-bezier(0.23, 1, 0.320, 1); }
+    #service .svc-photo-img.is-on { clip-path: inset(0 0 0 0); z-index: 1; }
+    #service .svc-list { list-style: none; margin: 0; padding: 0; }
+    #service .svc-list li + li { border-top: 1px solid rgba(0, 22, 56, 0.15); }
+    #service .svc-row { display: grid; grid-template-columns: 2.6rem 1fr; column-gap: 0.8rem; padding: 1.4rem 0; color: rgba(0, 22, 56, 0.32); }
+    #service .svc-row .svc-num { padding-top: 0.6rem; }
+    #service .svc-row-text { transition: transform 0.6s cubic-bezier(0.23, 1, 0.320, 1); }
+    #service .svc-row .svc-en { font-size: clamp(1.8rem, 7vw, 2.4rem); transition: color 0.4s; }
+    #service .svc-row .svc-ja { margin-top: 0.2rem; }
+    #service .svc-row .svc-desc { color: #555; margin-top: 0.4rem; opacity: 0.5; transition: opacity 0.4s; }
+    #service .svc-row .svc-more { display: none; margin-top: 0.8rem; color: #001638; }
+    #service .svc-row.is-active { color: #001638; }
+    #service .svc-row.is-active .svc-num { color: #e5025a; }
+    #service .svc-row.is-active .svc-row-text { transform: translateX(10px); }
+    #service .svc-row.is-active .svc-desc { opacity: 1; }
+    #service .svc-row.is-active .svc-more { display: inline-flex; }
+
+    /* ---------- パソコン：アコーディオン型 ---------- */
+    @media (hover: hover) and (min-width: 1024px) {
+      #service .svc-sp { display: none; }
+      #service .svc-desk { display: flex; gap: 6px; height: 540px; }
+      #service .svc-card { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; color: #fff; background: #001638;
+        transition: flex-grow 0.8s cubic-bezier(0.23, 1, 0.320, 1); }
+      #service .svc-card.is-active { flex-grow: 3; }
+      #service .svc-card-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transition: transform 1.2s cubic-bezier(0.23, 1, 0.320, 1); }
+      #service .svc-card.is-active .svc-card-img { transform: scale(1); }
+      /* 文字が読めるよう、サイトの紺（#001638）を半透明で重ねる。細いカードはさらに暗く */
+      #service .svc-card-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 22, 56, 0.95), rgba(0, 22, 56, 0.75) 30%, rgba(0, 22, 56, 0.15) 70%); }
+      #service .svc-card-shade::after { content: ''; position: absolute; inset: 0; background: rgba(0, 22, 56, 0.55); transition: opacity 0.6s; }
+      #service .svc-card.is-active .svc-card-shade::after { opacity: 0; }
+      #service .svc-card-body { position: absolute; left: 0; bottom: 0; width: 100%; padding: 2rem; }
+      #service .svc-card .svc-en { font-size: clamp(1.6rem, 2.4vw, 2.4rem); margin-top: 0.3rem; }
+      /* 説明部分は幅を固定し、広がる途中で文字が折り返し直さないようにする */
+      #service .svc-detail { display: block; width: 26rem; max-width: calc(100vw - 4rem); opacity: 0; transform: translateY(12px); transition: opacity 0.4s, transform 0.6s cubic-bezier(0.23, 1, 0.320, 1); }
+      #service .svc-card.is-active .svc-detail { opacity: 1; transform: none; transition-delay: 0.3s; }
+      #service .svc-card .svc-ja { margin-top: 0.8rem; }
+      #service .svc-card .svc-desc { margin: 0.4rem 0 1rem; color: rgba(255, 255, 255, 0.9); }
+      #service .svc-card:not(.is-active) .svc-detail { visibility: hidden; transition: opacity 0.2s, transform 0.2s, visibility 0s 0.2s; }
+      #service .svc-card:hover .svc-arrow { transform: translateX(4px); }
+    }
+
+    /* 動きを減らす設定：単純なフェードだけにする */
+    @media (prefers-reduced-motion: reduce) {
+      #service .svc-card, #service .svc-card-img, #service .svc-row-text, #service .svc-detail, #service .svc-arrow { transition: none !important; transform: none !important; }
+      #service .svc-card.is-active .svc-detail { transition: opacity 0.4s !important; }
+      #service .svc-photo-img { clip-path: none; opacity: 0; transition: opacity 0.5s; }
+      #service .svc-photo-img.is-on { opacity: 1; }
+    }
+  </style>
 </head>
 
 <body class="bg-white">
@@ -1279,77 +1346,90 @@
       <h2 class="sec-ja sec-head">提供サービス<span class="sec-head-en" aria-hidden="true">SERVICES</span></h2>
     </div>
 
-    <!-- LP・HP（大きめ・横並び） -->
-    <div class="grid sm:grid-cols-2 gap-4 mb-4">
-      <div class="card flex items-center gap-5" style="border:none; min-height:190px; padding:2rem;">
-        <span class="shrink-0" style="background:#e5025a; width:10px; height:72px;"></span>
-        <div>
-          <p class="font-bold text-[#001638]" style="font-size:1.5rem;">LP（ランディングページ）</p>
-          <p class="text-sm text-[#555] mt-2 leading-relaxed">商品やサービスの魅力を1ページに凝縮し、問い合わせや申し込みにつなげる縦長のページです。「誰に・何を・どの順番で伝えるか」から設計し、読み進めるうちに自然と行動したくなる流れをつくります。</p>
-        </div>
-      </div>
-      <div class="card flex items-center gap-5" style="border:none; min-height:190px; padding:2rem;">
-        <span class="shrink-0" style="background:#e5025a; width:10px; height:72px;"></span>
-        <div>
-          <p class="font-bold text-[#001638]" style="font-size:1.5rem;">HP（ホームページ）</p>
-          <p class="text-sm text-[#555] mt-2 leading-relaxed">会社や個人事業主の方の「顔」となるコーポレートサイトです。事業内容や想いをわかりやすく整理し、伝わる設計で、見てもらうだけでなく問い合わせにつながるサイトに仕上げます。</p>
-        </div>
-      </div>
+    <!-- パソコン（ホバーできる端末かつ幅1024px以上）：アコーディオン型のカード3枚 -->
+    <div class="svc-desk" data-svc>
+      <a href="service-lp.html" class="svc-card" data-i="0">
+        <img src="images/works/calme-card.webp" alt="LP制作の例" class="svc-card-img" loading="lazy" />
+        <span class="svc-card-shade" aria-hidden="true"></span>
+        <span class="svc-card-body">
+          <span class="svc-num">01</span>
+          <span class="svc-en">LP</span>
+          <span class="svc-detail">
+            <span class="svc-ja">ランディングページ制作</span>
+            <span class="svc-desc">商品やサービスの魅力を1ページに凝縮し、問い合わせや申し込みにつなげる縦長のページです。</span>
+            <span class="svc-more">VIEW MORE<span class="svc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </span>
+        </span>
+      </a>
+      <a href="service-hp.html" class="svc-card" data-i="1">
+        <img src="images/works/hp-sample-card.webp" alt="ホームページ制作の例" class="svc-card-img" loading="lazy" />
+        <span class="svc-card-shade" aria-hidden="true"></span>
+        <span class="svc-card-body">
+          <span class="svc-num">02</span>
+          <span class="svc-en">HP</span>
+          <span class="svc-detail">
+            <span class="svc-ja">ホームページ制作</span>
+            <span class="svc-desc">会社や個人事業主の方の「顔」となるWEBサイトです。</span>
+            <span class="svc-more">VIEW MORE<span class="svc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </span>
+        </span>
+      </a>
+      <a href="service-graphic.html" class="svc-card" data-i="2">
+        <img src="images/banner/A.webp" alt="グラフィックデザインの例" class="svc-card-img" loading="lazy" />
+        <span class="svc-card-shade" aria-hidden="true"></span>
+        <span class="svc-card-body">
+          <span class="svc-num">03</span>
+          <span class="svc-en">GRAPHIC DESIGN</span>
+          <span class="svc-detail">
+            <span class="svc-ja">グラフィックデザイン</span>
+            <span class="svc-desc">バナー・商品画像・サムネイル・名刺・チラシなど</span>
+            <span class="svc-more">VIEW MORE<span class="svc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </span>
+        </span>
+      </a>
     </div>
 
-    <!-- その他（青いバー） -->
-    <div class="grid sm:grid-cols-2 gap-4">
-      <div class="card p-6 flex items-center gap-4" style="border:none;">
-        <span class="w-2 h-10 shrink-0" style="background:#2563eb;"></span>
-        <div>
-          <p class="font-bold text-[#001638]">バナー</p>
-          <p class="text-xs text-[#555]">SNS広告・Web広告用バナー制作</p>
-        </div>
+    <!-- スマホ・タブレット：上に写真1枚、下にサービスの一覧（1回目のタップで切り替え、2回目でページへ移動） -->
+    <div class="svc-sp" data-svc>
+      <div class="svc-photo" aria-hidden="true">
+        <img src="images/works/calme-card.webp" alt="" class="svc-photo-img" data-i="0" loading="lazy" />
+        <img src="images/works/hp-sample-card.webp" alt="" class="svc-photo-img" data-i="1" loading="lazy" />
+        <img src="images/banner/A.webp" alt="" class="svc-photo-img" data-i="2" loading="lazy" />
       </div>
-      <div class="card p-6 flex items-center gap-4" style="border:none;">
-        <span class="w-2 h-10 shrink-0" style="background:#2563eb;"></span>
-        <div>
-          <p class="font-bold text-[#001638]">商品画像</p>
-          <p class="text-xs text-[#555]">EC・SNS掲載向け商品ビジュアル制作</p>
-        </div>
-      </div>
-      <div class="card p-6 flex items-center gap-4" style="border:none;">
-        <span class="w-2 h-10 shrink-0" style="background:#2563eb;"></span>
-        <div>
-          <p class="font-bold text-[#001638]">サムネイル画像</p>
-          <p class="text-xs text-[#555]">YouTube・ブログ用サムネイル</p>
-        </div>
-      </div>
-      <div class="card p-6 flex items-center gap-4" style="border:none;">
-        <span class="w-2 h-10 shrink-0" style="background:#2563eb;"></span>
-        <div>
-          <p class="font-bold text-[#001638]">名刺</p>
-          <p class="text-xs text-[#555]">印象に残るビジネス名刺デザイン</p>
-        </div>
-      </div>
-      <div class="card p-6 flex items-center gap-4" style="border:none;">
-        <span class="w-2 h-10 shrink-0" style="background:#2563eb;"></span>
-        <div>
-          <p class="font-bold text-[#001638]">LINEのリッチメニュー</p>
-          <p class="text-xs text-[#555]">タップ率向上を意識したメニュー設計</p>
-        </div>
-      </div>
-      <div class="card p-6 flex items-center gap-4" style="border:none;">
-        <span class="w-2 h-10 shrink-0" style="background:#2563eb;"></span>
-        <div>
-          <p class="font-bold text-[#001638]">チラシ</p>
-          <p class="text-xs text-[#555]">イベント・店舗向けフライヤーデザイン</p>
-        </div>
-      </div>
+      <ul class="svc-list">
+        <li><a href="service-lp.html" class="svc-row" data-i="0">
+          <span class="svc-num">01</span>
+          <span class="svc-row-text">
+            <span class="svc-en">LP</span>
+            <span class="svc-ja">ランディングページ制作</span>
+            <span class="svc-desc">商品やサービスの魅力を1ページに凝縮し、問い合わせや申し込みにつなげる縦長のページです。</span>
+            <span class="svc-more">VIEW MORE<span class="svc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </span>
+        </a></li>
+        <li><a href="service-hp.html" class="svc-row" data-i="1">
+          <span class="svc-num">02</span>
+          <span class="svc-row-text">
+            <span class="svc-en">HP</span>
+            <span class="svc-ja">ホームページ制作</span>
+            <span class="svc-desc">会社や個人事業主の方の「顔」となるWEBサイトです。</span>
+            <span class="svc-more">VIEW MORE<span class="svc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </span>
+        </a></li>
+        <li><a href="service-graphic.html" class="svc-row" data-i="2">
+          <span class="svc-num">03</span>
+          <span class="svc-row-text">
+            <span class="svc-en">GRAPHIC DESIGN</span>
+            <span class="svc-ja">グラフィックデザイン</span>
+            <span class="svc-desc">バナー・商品画像・サムネイル・名刺・チラシなど</span>
+            <span class="svc-more">VIEW MORE<span class="svc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </span>
+        </a></li>
+      </ul>
     </div>
 
     <p class="text-center text-[#555] text-sm mt-8">
       ※ 上記以外のご要望もお気軽にご相談ください。
     </p>
-
-    <div class="text-center mt-10">
-      <a href="price.html" class="btn-primary cta cta-navy text-base shadow-lg" style="width:290px;">料金を見る<span class="cta-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-    </div>
   </div>
 </section>
 
@@ -2300,6 +2380,33 @@
   }
   set(); window.addEventListener('resize', set); window.addEventListener('load', set);
 })();
+</script>
+<script>
+  /* SERVICE（#service）専用：アコーディオンと写真の切り替え */
+  (function () {
+    var canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+    document.querySelectorAll('#service [data-svc]').forEach(function (root) {
+      var items = root.querySelectorAll('.svc-card, .svc-row');
+      var photos = root.querySelectorAll('.svc-photo-img');
+      var current = -1, byPointer = false;
+      function activate(i) {
+        if (i === current) return;
+        current = i;
+        items.forEach(function (el, k) { el.classList.toggle('is-active', k === i); });
+        photos.forEach(function (el, k) { el.classList.toggle('is-on', k === i); });
+      }
+      root.addEventListener('pointerdown', function () { byPointer = true; setTimeout(function () { byPointer = false; }, 600); });
+      items.forEach(function (el, i) {
+        el.addEventListener('mouseenter', function () { if (canHover.matches) activate(i); });
+        el.addEventListener('focus', function () { if (!byPointer) activate(i); });
+        // タッチ端末の一覧：1回目のタップは切り替えだけ。選択中の項目をタップするとページへ移動
+        el.addEventListener('click', function (e) {
+          if (el.classList.contains('svc-row') && !canHover.matches && i !== current) { e.preventDefault(); activate(i); }
+        });
+      });
+      activate(0); // 初期状態は LP
+    });
+  })();
 </script>
 </body>
 </html>
