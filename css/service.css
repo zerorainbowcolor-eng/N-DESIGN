@@ -1,8 +1,7 @@
 /* サービスページ（service-lp / service-hp / service-graphic）共通のスタイル。sv- で始まるクラスだけ */
 /* ===== サービスページ共通（sv- で始まるクラス） ===== */
 .sv-hero { padding-top: clamp(3.5rem, 8vw, 6rem); padding-bottom: clamp(2.5rem, 6vw, 4rem); }
-.sv-hero-en { font-family: 'Inter', sans-serif; font-weight: 800; font-size: clamp(2.4rem, 8vw, 5.5rem); line-height: 1; letter-spacing: 0.02em; color: #fff; }
-.sv-hero-catch { font-weight: 700; color: #001638; font-size: clamp(1.5rem, 3.4vw, 2.4rem); line-height: 1.5; margin-top: 1.2rem; }
+.sv-hero-catch { font-weight: 700; color: #001638; font-size: clamp(1.5rem, 3.4vw, 2.4rem); line-height: 1.5; margin-top: 2.2rem; }
 .sv-hero-lead { color: #333; font-size: 0.98rem; line-height: 2.1; margin-top: 1.4rem; max-width: 46rem; }
 .sv-block { background: #fff; padding: clamp(1.5rem, 4vw, 3.5rem); max-width: 1100px; margin: 0 auto 2.5rem; }
 .sv-head { margin-bottom: 2rem; }
@@ -54,3 +53,6 @@
 .btn-primary.cta.cta-navy:hover .cta-arrow { background: #fff; color: #001638; }
 .sv-lead { margin: -1rem 0 1.5rem; }
 .sv-head-ja small { font-size: 0.6em; display: inline-block; }
+/* ページ上部の見出し：トップと同じ形（白い英字の上に日本語）。長い英字がスマホではみ出さないよう小さめに */
+@media (max-width: 767px) { .sv-hero .sec-head-en { font-size: clamp(2rem, 10vw, 3rem); } }
+@media (min-width: 768px) { .sv-hero .sec-head-en { left: 30%; font-size: clamp(3rem, 6.5vw, 6rem); } }
