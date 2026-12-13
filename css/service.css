@@ -1,0 +1,56 @@
+/* サービスページ（service-lp / service-hp / service-graphic）共通のスタイル。sv- で始まるクラスだけ */
+/* ===== サービスページ共通（sv- で始まるクラス） ===== */
+.sv-hero { padding-top: clamp(3.5rem, 8vw, 6rem); padding-bottom: clamp(2.5rem, 6vw, 4rem); }
+.sv-hero-en { font-family: 'Inter', sans-serif; font-weight: 800; font-size: clamp(2.4rem, 8vw, 5.5rem); line-height: 1; letter-spacing: 0.02em; color: #fff; }
+.sv-hero-catch { font-weight: 700; color: #001638; font-size: clamp(1.5rem, 3.4vw, 2.4rem); line-height: 1.5; margin-top: 1.2rem; }
+.sv-hero-lead { color: #333; font-size: 0.98rem; line-height: 2.1; margin-top: 1.4rem; max-width: 46rem; }
+.sv-block { background: #fff; padding: clamp(1.5rem, 4vw, 3.5rem); max-width: 1100px; margin: 0 auto 2.5rem; }
+.sv-head { margin-bottom: 2rem; }
+.sv-head-en { font-family: 'Inter', sans-serif; font-weight: 700; letter-spacing: 0.12em; color: #e5025a; font-size: 0.85rem; text-transform: uppercase; }
+.sv-head-ja { font-weight: 700; color: #001638; font-size: clamp(1.4rem, 2.4vw, 1.9rem); margin-top: 0.25rem; line-height: 1.5; }
+.sv-text { color: #555; font-size: 0.95rem; line-height: 2; }
+.sv-check { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.8rem; }
+@media (min-width: 768px) { .sv-check { grid-template-columns: 1fr 1fr; } }
+.sv-check li { position: relative; padding: 1rem 1.2rem 1rem 3rem; background: #f3f1ee; font-weight: 700; font-size: 0.95rem; line-height: 1.8; }
+.sv-check li::before { content: '✓'; position: absolute; left: 1.1rem; top: 1.25rem; width: 1.3em; height: 1.3em; line-height: 1.3em; text-align: center; font-size: 0.8em; color: #fff; background: #001638; }
+.sv-points { display: grid; gap: 1rem; }
+@media (min-width: 900px) { .sv-points { grid-template-columns: repeat(2, 1fr); } }
+.sv-point { background: #f3f1ee; padding: 1.8rem 1.6rem; }
+.sv-point-num { font-family: 'Inter', sans-serif; font-weight: 800; font-size: 2rem; color: #e5025a; line-height: 1; }
+.sv-point-title { font-weight: 700; font-size: 1.1rem; line-height: 1.6; margin-top: 0.8rem; }
+.sv-point-text { color: #555; font-size: 0.9rem; line-height: 2; margin-top: 0.6rem; }
+.sv-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.2rem 2rem; }
+@media (min-width: 768px) { .sv-list { grid-template-columns: 1fr 1fr; } }
+.sv-list li { position: relative; padding-left: 1.2em; font-size: 0.95rem; line-height: 2.1; }
+.sv-list li::before { content: ''; position: absolute; left: 0.1em; top: calc(1.05em - 0.2em); width: 0.4em; height: 0.4em; border-radius: 50%; background: #e5025a; } /* 1行目の文字の中央（行の高さ2.1の半分）にそろえる */
+.sv-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.sv-table { width: 100%; min-width: 640px; border-collapse: separate; border-spacing: 3px; font-size: 0.9rem; }
+.sv-table th, .sv-table td { padding: 0.9rem; text-align: center; vertical-align: middle; line-height: 1.7; }
+.sv-table thead th { background: #001638; color: #fff; font-weight: 700; font-size: 0.85rem; }
+.sv-table tbody th { background: #f3f1ee; font-weight: 700; text-align: left; }
+.sv-table tbody th small { display: block; font-weight: 400; font-size: 0.75rem; color: #555; }
+.sv-table td { background: #eaf6fb; }
+.sv-table .sv-price { font-family: 'Inter', 'Noto Sans JP', sans-serif; font-weight: 700; font-size: 1.15rem; white-space: nowrap; }
+.sv-table-narrow { min-width: 0; }
+.sv-notes { list-style: none; padding: 0; margin: 1.2rem 0 0; font-size: 0.8rem; color: #555; line-height: 1.9; }
+.sv-faq { margin: 0; }
+.sv-faq dt { position: relative; font-weight: 700; padding-left: 2rem; line-height: 1.8; }
+.sv-faq dd { position: relative; margin: 0.5rem 0 0; padding-left: 2rem; color: #555; font-size: 0.92rem; line-height: 2; }
+.sv-faq dd + dt { margin-top: 1.6rem; padding-top: 1.6rem; border-top: 1px solid rgba(0, 22, 56, 0.15); }
+.sv-faq dt::before, .sv-faq dd::before { position: absolute; left: 0; font-family: 'Inter', sans-serif; font-weight: 800; }
+.sv-faq dt::before { content: 'Q'; color: #e5025a; }
+.sv-faq dd::before { content: 'A'; color: #001638; }
+.sv-cta { text-align: center; max-width: 1100px; margin: 3.5rem auto 0; }
+.sv-cta-text { font-size: 0.98rem; line-height: 2.1; color: #333; }
+.sv-cta-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 1.8rem; }
+.sv-cta-btns .cta { width: 290px; max-width: 100%; font-size: 0.95rem; white-space: nowrap; }
+.sv-center { text-align: center; margin-top: 2rem; }
+
+/* 紺枠のボタン（トップページの「料金を見る」と同じ形。地の色は白） */
+.btn-primary.cta.cta-navy { background: #fff; color: #001638; border-color: #001638; box-shadow: none; }
+.btn-primary.cta.cta-navy::before { background: #001638; }
+.btn-primary.cta.cta-navy:hover { background: #fff; color: #fff; box-shadow: 0 0 20px rgba(0, 22, 56, 0.25); }
+.btn-primary.cta-navy .cta-arrow { background: #001638; color: #fff; }
+.btn-primary.cta.cta-navy:hover .cta-arrow { background: #fff; color: #001638; }
+.sv-lead { margin: -1rem 0 1.5rem; }
+.sv-head-ja small { font-size: 0.6em; display: inline-block; }
