@@ -151,6 +151,79 @@
   <link rel="stylesheet" href="css/tailwind.css?v=1" /><!-- Tailwind（書き出し済み）。ページ内の<style>より後に読み込む（CDNと同じ順） -->
 <link rel="stylesheet" href="css/sec-head-anim.css?v=2">
 <link rel="stylesheet" href="css/service.css?v=1">
+  <!-- 構造化データ（検索エンジンにページの内容を伝える） -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "ホームページ制作",
+  "serviceType": "ホームページ制作",
+  "description": "N.DESIGNのホームページ制作のご案内です。載せる内容の整理からデザイン、STUDIO・WordPressでの公開まで担当し、納品後はお客様ご自身で更新できる形でお渡しします。",
+  "url": "https://ndesign-official.com/service-hp.html",
+  "provider": {
+    "@type": "Person",
+    "name": "永田亮",
+    "alternateName": "N.DESIGN",
+    "url": "https://ndesign-official.com/"
+  },
+  "areaServed": {
+    "@type": "Country",
+    "name": "JP"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "トップ",
+      "item": "https://ndesign-official.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ホームページ制作",
+      "item": "https://ndesign-official.com/service-hp.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "STUDIOとWordPressは、どちらを選べばいいですか。",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "更新のしやすさを重視するならSTUDIO、あとから機能を広げたいならWordPressが向いています。ご希望を伺ったうえでご提案します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "パソコンが得意ではありませんが、自分で更新できますか。",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "文章や写真の差し替え、お知らせの追加を、管理画面から行えるように制作します。ご希望の方には、納品時に操作方法をご説明します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "公開後にかかる費用はありますか。",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "サーバーとドメインの費用はお客様のご負担です。STUDIOの場合は、STUDIOの月額利用料がかかります。"
+      }
+    }
+  ]
+}
+  </script>
 </head>
 
 <body style="background: #dfecf7;">
